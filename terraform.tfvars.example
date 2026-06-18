@@ -1,0 +1,58 @@
+# ============================================================================
+# IMPORTANT: This is an EXAMPLE file. Copy this to terraform.tfvars and
+# fill in your own values. terraform.tfvars is git-ignored for security.
+# DO NOT commit actual terraform.tfvars with real passwords to version control!
+# ============================================================================
+
+# AWS Configuration
+aws_region = "us-east-1"
+
+# VPC & Network
+vpc_cidr                 = "10.0.0.0/16"
+availability_zones       = ["us-east-1a", "us-east-1b"]
+public_subnet_cidrs      = ["10.0.1.0/24", "10.0.2.0/24"]
+private_db_subnet_cidrs  = ["10.0.3.0/24", "10.0.4.0/24"]
+
+# RDS Database Configuration
+db_name                  = "schooldb"
+db_username              = "admin"
+db_password              = "YourSecurePassword123!"  # ⚠️ CHANGE THIS! Use strong password
+db_instance_class        = "db.t4g.micro"
+db_allocated_storage     = 20
+db_engine_version        = "8.0"
+db_identifier            = "school-db"
+rds_skip_final_snapshot  = true
+
+# EC2 Configuration
+ec2_instance_type        = "t3.micro"
+ec2_key_name             = "vcube-key"
+ec2_instance_name        = "dotnet-server"
+ami_name_pattern         = "al2023-ami-*"
+ami_owner_id             = "137112412989"
+
+# Security
+ssh_allowed_cidr         = "115.98.185.72/32"  # ⚠️ CHANGE THIS! Use your actual IP
+
+# S3
+s3_bucket_name           = "schoolapp-artifacts"
+
+# Load Balancer
+alb_name                 = "vcube-alb"
+target_group_name        = "vcube-tg"
+health_check_path        = "/Student/Login"
+alb_target_port          = 80
+
+# IAM
+ec2_role_name            = "schoolapp-ec2-role"
+ec2_policy_name          = "schoolapp-s3-read-policy"
+ec2_instance_profile_name = "schoolapp-ec2-profile"
+
+# Tagging
+project_name             = "schoolapp"
+environment              = "dev"
+common_tags = {
+  Project     = "SchoolApp"
+  ManagedBy   = "Terraform"
+  CreatedDate = "2026-06-18"
+  Environment = "dev"
+}
